@@ -12,7 +12,7 @@ import "../styles/AffiliateLinksList.css";
 
 import TextField from "@mui/material/TextField";
 import { useNavigate } from "react-router-dom";
-import { updateService, UpdateSvc } from '../service/service';
+import { UpdateSvc } from '../service/service';
 
 
 
