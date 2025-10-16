@@ -19,12 +19,13 @@ function DeleteItem(link) {
   const [open, setOpen] = useState(false);
   const [itemIdToDelete, setItemIdToDelete] = useState([]);
 
+  const [openError, setOpenError] = useState(false);
+  const [openSucess, setOpenSucess] = useState(false);
+
   console.log("link from delete", link);
 
   // after delete dialog
   const handleOpenDialog = () => {
-    console.log("link from delete", link);
-    console.log("link from delete", link.children);
     setItemIdToDelete(link.children.id);
     setOpen(true);
   };
@@ -39,12 +40,28 @@ function DeleteItem(link) {
       const response = await axios.delete(
         `/api/deleteItem?id=${itemIdToDelete}`
       );
-      handleCloseDialog();
       console.log("DELETE request successful:", response.data);
-      navigate("/");
+      handleCloseDialog();
+      openSucessDialog();
     } catch (error) {
       console.error("Error making DELETE request:", error);
+      handleCloseDialog();
+      openErrorDialog();
     }
+  };
+
+  const openErrorDialog = () => {
+    setOpenError(true);
+  };
+  const closeErrorDialog = () => {
+    setOpenError(false);
+    navigate("/");
+  };
+  const openSucessDialog = () => {
+    setOpenSucess(true);
+  };
+  const closeSucessDialog = () => {
+    setOpenSucess(false);
   };
 
   return (
@@ -73,7 +90,45 @@ function DeleteItem(link) {
         <DialogActions>
           <Button onClick={handleCloseDialog}>Cancel</Button>
           <Button onClick={handleDeleteClick} autoFocus color="error">
-            Delete
+            Deleteeee
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <Dialog
+        open={openError}
+        onClose={openErrorDialog}
+        aria-labelledby="delete-dialog-title"
+        aria-describedby="delete-dialog-description"
+      >
+        <DialogTitle id="delete-dialog-title">Error Message</DialogTitle>
+        <DialogContent>
+          <DialogContentText id="delete-dialog-description">
+            An error occurred while deleting the item.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={closeErrorDialog} autoFocus color="error">
+            OK
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      <Dialog
+        open={openSucess}
+        onClose={openSucessDialog}
+        aria-labelledby="delete-dialog-title"
+        aria-describedby="delete-dialog-description"
+      >
+        <DialogTitle id="delete-dialog-title">Sucess Message</DialogTitle>
+        <DialogContent>
+          <DialogContentText id="delete-dialog-description">
+            Deleted Sucessfully.
+          </DialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={closeSucessDialog} autoFocus color="error">
+            OK
           </Button>
         </DialogActions>
       </Dialog>

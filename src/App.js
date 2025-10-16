@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import AffiliateLinksList from "./components/AffiliateLinksList";
-import AddAffiliateLink from "./components/AddAffiliateLink";
+import AffiliateLinksList from "./components/ItemList.js";
+import AddAffiliateLink from "./components/AddItem.js";
 import "./styles/AffiliateLinksList.css";
 import axios from "axios";
 import Layout from "./dashboard/Layout";
 import UpdateItem from "./components/Update";
 import DeleteItem from "./components/Delete";
+
 
 export default function App() {
 
@@ -32,10 +33,12 @@ export default function App() {
     <Router>
       <Layout>
         <Routes>
-          <Route
+          <Route 
+          
             path="/"
-            element={<AffiliateLinksList affiliateLinks={affiliateLinks} />}
+            element={<AffiliateLinksList />}
           />
+          
           <Route path="/add" element={<AddAffiliateLink addLink={addLink} />} />
           <Route
             path="/update"
@@ -45,6 +48,10 @@ export default function App() {
             path="/delete"
             element={<DeleteItem addLink={affiliateLinks} />}
           />
+          {/* <Route
+            path="/error"
+            element={<ErrorItem addLink={affiliateLinks} />}
+          /> */}
         </Routes>
       </Layout>
     </Router>
